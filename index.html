@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 8 English Assessment - Environment & School Projects</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Futuristic Academic Theme Variables */
+        :root {
+            --primary-blue: #002266;
+            --neon-blue: #00e5ff;
+            --neon-glow: rgba(0, 229, 255, 0.6);
+            --dark-bg: #020813;
+            --glass-bg: rgba(10, 25, 60, 0.7);
+            --glass-border: rgba(0, 229, 255, 0.3);
+            --white: #ffffff;
+            --success: #00ff88;
+            --warning: #ffaa00;
+            --danger: #ff3366;
+        }
+
+        /* Strict enforcement of Times New Roman */
+        * {
+            font-family: 'Times New Roman', Times, serif;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            background-image: 
+                linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            color: var(--white);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        /* Glassmorphism Panels */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(0, 229, 255, 0.05);
+            position: relative;
+        }
+
+        .clip-angled {
+            clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
+        }
+
+        /* Form Inputs */
+        .futuristic-input {
+            background: rgba(0, 0, 0, 0.3);
+            border: none;
+            border-bottom: 2px solid var(--glass-border);
+            color: var(--neon-blue);
+            padding: 5px 10px;
+            font-size: 1.1rem;
+            outline: none;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .futuristic-input:focus {
+            border-bottom-color: var(--neon-blue);
+            box-shadow: 0 10px 10px -10px var(--neon-blue);
+            background: rgba(0, 229, 255, 0.05);
+        }
+
+        .inline-input {
+            width: 120px;
+            text-align: center;
+            display: inline-block;
+            margin: 0 5px;
+        }
+
+        /* Tables */
+        .academic-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+        
+        .academic-table th {
+            background: rgba(0, 34, 102, 0.8);
+            color: var(--neon-blue);
+            padding: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            border-bottom: 2px solid var(--neon-blue);
+        }
+
+        .academic-table td {
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.02);
+            border-bottom: 1px solid rgba(0, 229, 255, 0.1);
+            text-align: center;
+        }
+
+        /* Timer Dashboard */
+        .timer-dashboard {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 50;
+            background: var(--dark-bg);
+            border: 2px solid var(--neon-blue);
+            padding: 15px 25px;
+            box-shadow: 0 0 20px var(--neon-glow);
+            text-align: center;
+        }
+
+        .timer-text {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px var(--neon-blue);
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .timer-warning {
+            color: var(--danger);
+            border-color: var(--danger);
+            box-shadow: 0 0 20px rgba(255, 51, 102, 0.6);
+            text-shadow: 0 0 10px var(--danger);
+        }
+
+        /* Dynamic Progress Bars (Graphs) */
+        .bar-container {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: var(--neon-blue);
+            width: 0%;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        .bar-fill.success {
+            background: var(--success);
+            box-shadow: 0 0 10px var(--success);
+        }
+
+        /* Buttons */
+        .btn-submit {
+            background: transparent;
+            color: var(--neon-blue);
+            border: 2px solid var(--neon-blue);
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-submit:hover {
+            background: var(--neon-blue);
+            color: var(--dark-bg);
+            box-shadow: 0 0 30px var(--neon-glow);
+        }
+
+        /* Modal Overlay */
+        #submissionModal {
+            display: none;
+            backdrop-filter: blur(20px);
+            background: rgba(2, 8, 19, 0.9);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 pb-32">
+
+    <!-- Fixed Timer Dashboard -->
+    <div class="timer-dashboard clip-angled" id="timerBox">
+        <div class="text-xs uppercase tracking-widest text-gray-400 mb-1">Time Remaining</div>
+        <div class="timer-text" id="timeDisplay">15:00</div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="max-w-5xl mx-auto space-y-10">
+
+        <!-- Header: Student Information -->
+        <header class="glass-panel clip-angled p-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-center mb-2 uppercase tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">
+                Student Worksheet
+            </h1>
+            <h2 class="text-xl text-center text-blue-200 mb-8 italic">Week 4: Environment & School Projects</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div>
+                    <label class="text-sm text-cyan-500 uppercase tracking-wider block mb-1">Name</label>
+                    <input type="text" id="studentName" class="futuristic-input" placeholder="Enter Full Name">
+                </div>
+                <div>
+                    <label class="text-sm text-cyan-500 uppercase tracking-wider block mb-1">Class</label>
+                    <input type="text" id="studentClass" class="futuristic-input" placeholder="e.g., 8/1">
+                </div>
+                <div>
+                    <label class="text-sm text-cyan-500 uppercase tracking-wider block mb-1">No.</label>
+                    <input type="number" id="studentNo" class="futuristic-input" placeholder="Student No.">
+                </div>
+                <div>
+                    <label class="text-sm text-cyan-500 uppercase tracking-wider block mb-1">Date</label>
+                    <input type="date" id="studentDate" class="futuristic-input">
+                </div>
+            </div>
+        </header>
+
+        <form id="examForm" onsubmit="event.preventDefault(); submitExam();">
+            
+            <!-- PART A -->
+            <section class="glass-panel p-8 border-l-4 border-cyan-400 mb-8">
+                <h3 class="text-2xl font-bold text-cyan-300 mb-2">PART A — Vocabulary & Word Formation <span class="text-sm text-gray-400 font-normal">(10 marks)</span></h3>
+                <p class="mb-6 italic text-gray-300">Complete the word-formation table. Write the correct form in each blank.</p>
+                
+                <div class="overflow-x-auto">
+                    <table class="academic-table">
+                        <thead>
+                            <tr>
+                                <th>Verb</th>
+                                <th>Noun</th>
+                                <th>Adjective</th>
+                                <th>Adverb</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-bold text-white">pollute</td>
+                                <td><input type="text" id="a1" class="futuristic-input inline-input" required></td>
+                                <td class="font-bold text-white">polluted</td>
+                                <td class="text-gray-500">—</td>
+                            </tr>
+                            <tr>
+                                <td><input type="text" id="a2" class="futuristic-input inline-input" required></td>
+                                <td class="font-bold text-white">protection</td>
+                                <td><input type="text" id="a3" class="futuristic-input inline-input" required></td>
+                                <td class="font-bold text-white">protectively</td>
+                            </tr>
+                            <tr>
+                                <td class="font-bold text-white">recycle</td>
+                                <td><input type="text" id="a4" class="futuristic-input inline-input" required></td>
+                                <td class="font-bold text-white">recyclable</td>
+                                <td class="text-gray-500">—</td>
+                            </tr>
+                            <tr>
+                                <td><input type="text" id="a5" class="futuristic-input inline-input" required></td>
+                                <td class="font-bold text-white">sustainability</td>
+                                <td class="font-bold text-white">sustainable</td>
+                                <td class="font-bold text-white">sustainably</td>
+                            </tr>
+                            <tr>
+                                <td class="font-bold text-white">conserve</td>
+                                <td><input type="text" id="a6" class="futuristic-input inline-input" required></td>
+                                <td><input type="text" id="a7" class="futuristic-input inline-input" required></td>
+                                <td class="text-gray-500">—</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- PART B -->
+            <section class="glass-panel p-8 border-l-4 border-blue-500 mb-8">
+                <h3 class="text-2xl font-bold text-blue-300 mb-2">PART B — Linkers <span class="text-sm text-gray-400 font-normal">(10 marks)</span></h3>
+                <p class="mb-6 italic text-gray-300">Fill each gap with the best linker: <strong class="text-neon-blue">however</strong>, <strong class="text-neon-blue">therefore</strong>, or <strong class="text-neon-blue">whereas</strong>. Use commas correctly.</p>
+                
+                <div class="space-y-4 text-lg text-gray-200">
+                    <p>1) Our school recycles paper. <input type="text" id="b1" class="futuristic-input inline-input" required>, we still throw away too much plastic.</p>
+                    <p>2) The rubbish bins were full; <input type="text" id="b2" class="futuristic-input inline-input" required>, students put trash on the floor.</p>
+                    <p>3) Anna plants trees every weekend, <input type="text" id="b3" class="futuristic-input inline-input" required> her sister prefers to stay home.</p>
+                    <p>4) The forest provides oxygen; <input type="text" id="b4" class="futuristic-input inline-input" required>, we must protect it.</p>
+                    <p>5) I wanted to join the eco-club. <input type="text" id="b5" class="futuristic-input inline-input" required>, the meetings were full.</p>
+                    <p>6) Plastic bags are cheap, <input type="text" id="b6" class="futuristic-input inline-input" required> paper bags cost more.</p>
+                    <p>7) Our garden needs water daily; <input type="text" id="b7" class="futuristic-input inline-input" required>, we installed a timer.</p>
+                    <p>8) Mr. Somchai supports recycling. <input type="text" id="b8" class="futuristic-input inline-input" required>, he never separates his waste at home.</p>
+                    <p>9) Bangkok is very hot, <input type="text" id="b9" class="futuristic-input inline-input" required> Chiang Mai has a cooler climate.</p>
+                    <p>10) The project was successful; <input type="text" id="b10" class="futuristic-input inline-input" required>, the school will run it again next year.</p>
+                </div>
+            </section>
+
+            <!-- PART C -->
+            <section class="glass-panel p-8 border-l-4 border-indigo-400 mb-8">
+                <h3 class="text-2xl font-bold text-indigo-300 mb-2">PART C — Pronouns & Reference <span class="text-sm text-gray-400 font-normal">(5 marks)</span></h3>
+                <p class="mb-6 italic text-gray-300">Identify what the underlined pronoun refers to in the context of the sentence.</p>
+                
+                <div class="space-y-6 text-lg text-gray-200">
+                    <div>
+                        <p>1) The students planted 30 trees. <u class="text-neon-blue font-bold">They</u> were tired but happy.</p>
+                        <p class="mt-2 pl-4 border-l-2 border-gray-600 text-cyan-100">→ 'They' refers to: <input type="text" id="c1" class="futuristic-input" style="width: 300px;" required></p>
+                    </div>
+                    <div>
+                        <p>2) The school built a new garden. <u class="text-neon-blue font-bold">It</u> has many flowers.</p>
+                        <p class="mt-2 pl-4 border-l-2 border-gray-600 text-cyan-100">→ 'It' refers to: <input type="text" id="c2" class="futuristic-input" style="width: 300px;" required></p>
+                    </div>
+                    <div>
+                        <p>3) Anna and Tom joined the eco-club. <u class="text-neon-blue font-bold">Their</u> first project was recycling.</p>
+                        <p class="mt-2 pl-4 border-l-2 border-gray-600 text-cyan-100">→ 'Their' refers to: <input type="text" id="c3" class="futuristic-input" style="width: 300px;" required></p>
+                    </div>
+                    <div>
+                        <p>4) We collected old bottles. <u class="text-neon-blue font-bold">These</u> were sent to a recycling centre.</p>
+                        <p class="mt-2 pl-4 border-l-2 border-gray-600 text-cyan-100">→ 'These' refers to: <input type="text" id="c4" class="futuristic-input" style="width: 300px;" required></p>
+                    </div>
+                    <div>
+                        <p>5) Pollution harms animals. <u class="text-neon-blue font-bold">This</u> is why we must act now.</p>
+                        <p class="mt-2 pl-4 border-l-2 border-gray-600 text-cyan-100">→ 'This' refers to: <input type="text" id="c5" class="futuristic-input" style="width: 300px;" required></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PART D -->
+            <section class="glass-panel p-8 border-l-4 border-purple-500 mb-8">
+                <h3 class="text-2xl font-bold text-purple-300 mb-2">PART D — PET Reading Part 4: Gapped Text <span class="text-sm text-gray-400 font-normal">(10 marks)</span></h3>
+                <p class="mb-6 italic text-gray-300">Read the passage. Choose from sentences A–F to fill gaps 1–5. There is ONE extra sentence.</p>
+                
+                <div class="bg-black/40 p-6 rounded border border-white/10 mb-6">
+                    <h4 class="text-xl font-bold text-center mb-4 text-white tracking-widest">PLANTING TREES AT OUR SCHOOL</h4>
+                    <p class="mb-4 leading-relaxed text-gray-200 text-lg indent-8">
+                        Last term, our school started a tree-planting project. The idea came from our science teacher, Ms. Green. <strong>(1) <select id="d1" class="futuristic-input inline-input !w-16"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option></select></strong> She explained that trees clean the air and give shade to the playground.
+                    </p>
+                    <p class="mb-4 leading-relaxed text-gray-200 text-lg indent-8">
+                        At first, many students were not interested. <strong>(2) <select id="d2" class="futuristic-input inline-input !w-16"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option></select></strong> However, after a short video about deforestation, they changed their minds. Over 60 students signed up the next day.
+                    </p>
+                    <p class="mb-4 leading-relaxed text-gray-200 text-lg indent-8">
+                        We planted 40 small trees in the school garden. Each class took care of their own tree. <strong>(3) <select id="d3" class="futuristic-input inline-input !w-16"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option></select></strong> We even made name tags for each one.
+                    </p>
+                    <p class="mb-4 leading-relaxed text-gray-200 text-lg indent-8">
+                        <strong>(4) <select id="d4" class="futuristic-input inline-input !w-16"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option></select></strong> Therefore, we set up a weekly watering schedule. Some trees grew faster than others, whereas two did not survive the dry month.
+                    </p>
+                    <p class="mb-4 leading-relaxed text-gray-200 text-lg indent-8">
+                        By the end of term, the garden looked green again. <strong>(5) <select id="d5" class="futuristic-input inline-input !w-16"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option></select></strong> Our principal said she was proud of our effort, and next year we plan to plant 100 more.
+                    </p>
+                </div>
+
+                <div class="glass-panel p-4 bg-white/5 border border-purple-400/30">
+                    <h5 class="text-purple-300 font-bold mb-3 uppercase tracking-wider text-sm">Sentences to choose from:</h5>
+                    <ul class="space-y-2 text-gray-300 list-none">
+                        <li><strong class="text-white">A.</strong> They thought it was too much work.</li>
+                        <li><strong class="text-white">B.</strong> She wanted every student to help protect the environment.</li>
+                        <li><strong class="text-white">C.</strong> Watering them every day was the hardest part.</li>
+                        <li><strong class="text-white">D.</strong> Students bought the trees from their own pocket money.</li>
+                        <li><strong class="text-white">E.</strong> Birds and butterflies started to visit our playground.</li>
+                        <li><strong class="text-white">F.</strong> We gave them funny names like 'Mr. Leafy' and 'Queen Branch'.</li>
+                    </ul>
+                    <div class="mt-4 pt-4 border-t border-purple-500/20">
+                        <label class="text-sm text-cyan-400">Extra letter (not used): </label>
+                        <select id="dExtra" class="futuristic-input inline-input !w-16"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option></select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PART E -->
+            <section class="glass-panel p-8 border-l-4 border-green-400 mb-8 relative">
+                <div class="flex justify-between items-end mb-4">
+                    <h3 class="text-2xl font-bold text-green-300">PART E — Writing Task <span class="text-sm text-gray-400 font-normal">(15 marks)</span></h3>
+                    
+                    <!-- Dynamic Graphs -->
+                    <div class="w-64 space-y-3 bg-black/30 p-3 rounded border border-white/10">
+                        <h4 class="text-[0.65rem] uppercase tracking-widest text-cyan-500 mb-1 text-center">Real-Time Analysis</h4>
+                        <div>
+                            <div class="flex justify-between text-xs text-gray-300 mb-1">
+                                <span>Word Count (Goal: 100)</span>
+                                <span id="wordCountText">0</span>
+                            </div>
+                            <div class="bar-container"><div id="wordBar" class="bar-fill"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs text-gray-300 mb-1">
+                                <span>Target Vocab (Goal: 3)</span>
+                                <span id="vocabCountText">0</span>
+                            </div>
+                            <div class="bar-container"><div id="vocabBar" class="bar-fill"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs text-gray-300 mb-1">
+                                <span>Linkers (Goal: 5)</span>
+                                <span id="linkerCountText">0</span>
+                            </div>
+                            <div class="bar-container"><div id="linkerBar" class="bar-fill"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-green-900/20 p-4 rounded mb-4 text-gray-200 border border-green-500/20">
+                    <p class="font-bold text-white mb-2">Topic: "How can our school help the environment?"</p>
+                    <ul class="list-disc list-inside text-sm space-y-1">
+                        <li>Write about 100 words.</li>
+                        <li>Include at least <strong>5 linkers</strong> (e.g., however, therefore, whereas, because, so, in addition).</li>
+                        <li>Include at least <strong>3 target vocabulary words</strong> (pollution, recycle, sustainable, reduce, conserve, habitat, project).</li>
+                        <li>Use clear pronoun reference. Have a clear topic and concluding sentence.</li>
+                    </ul>
+                </div>
+                
+                <textarea id="eEssay" rows="8" class="w-full bg-black/50 border border-cyan-500/30 rounded p-4 text-lg text-white outline-none focus:border-neon-blue focus:box-shadow-[0_0_15px_rgba(0,229,255,0.3)] transition-all resize-none font-serif leading-relaxed" placeholder="Begin writing your paragraph here..."></textarea>
+            </section>
+
+            <!-- Submit -->
+            <div class="text-center mt-12 mb-8">
+                <button type="submit" class="btn-submit clip-angled">Submit Assessment & Generate Report</button>
+            </div>
+
+        </form>
+    </div>
+
+    <!-- Submission Modal -->
+    <div id="submissionModal" class="fixed inset-0 z-50 flex items-center justify-center">
+        <div class="glass-panel p-10 max-w-lg w-full text-center clip-angled border-t-4 border-t-neon-blue">
+            <h2 class="text-4xl font-bold text-white mb-4 tracking-widest uppercase">Exam Complete</h2>
+            <p class="text-cyan-300 text-lg mb-6">Your responses have been recorded and auto-graded.</p>
+            <div class="text-6xl text-success mb-6">✓</div>
+            <p class="text-gray-300 mb-8">A Microsoft Word Report is downloading automatically for your teacher.</p>
+            <button onclick="location.reload()" class="bg-cyan-600 text-white px-8 py-3 uppercase tracking-widest font-bold hover:bg-cyan-500 transition-colors">Return to Start</button>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. Real-Time Essay Analysis (Graphs) ---
+        const essayInput = document.getElementById('eEssay');
+        const targetVocab = ['pollution', 'recycle', 'recycles', 'recycling', 'sustainable', 'reduce', 'reduces', 'conserve', 'conserves', 'habitat', 'habitats', 'project', 'projects'];
+        const targetLinkers = ['however', 'therefore', 'whereas', 'because', 'so', 'in addition', 'for example', 'on the other hand', 'as a result', 'although'];
+
+        essayInput.addEventListener('input', updateGraphs);
+
+        function updateGraphs() {
+            const text = essayInput.value.toLowerCase();
+            const words = text.match(/\b\w+\b/g) || [];
+            
+            // Word Count
+            const wordCount = words.length;
+            document.getElementById('wordCountText').textContent = wordCount;
+            const wordPct = Math.min(100, (wordCount / 100) * 100);
+            const wordBar = document.getElementById('wordBar');
+            wordBar.style.width = wordPct + '%';
+            if(wordCount >= 100) wordBar.classList.add('success'); else wordBar.classList.remove('success');
+
+            // Vocab Count
+            let vocabFound = new Set();
+            words.forEach(w => { if(targetVocab.includes(w)) vocabFound.add(w); });
+            const vCount = vocabFound.size;
+            document.getElementById('vocabCountText').textContent = vCount;
+            const vPct = Math.min(100, (vCount / 3) * 100);
+            const vBar = document.getElementById('vocabBar');
+            vBar.style.width = vPct + '%';
+            if(vCount >= 3) vBar.classList.add('success'); else vBar.classList.remove('success');
+
+            // Linker Count
+            let linkerCount = 0;
+            targetLinkers.forEach(linker => {
+                const regex = new RegExp('\\b' + linker + '\\b', 'gi');
+                const matches = text.match(regex);
+                if(matches) linkerCount += matches.length;
+            });
+            document.getElementById('linkerCountText').textContent = linkerCount;
+            const lPct = Math.min(100, (linkerCount / 5) * 100);
+            const lBar = document.getElementById('linkerBar');
+            lBar.style.width = lPct + '%';
+            if(linkerCount >= 5) lBar.classList.add('success'); else lBar.classList.remove('success');
+        }
+
+        // --- 2. Timer Logic (15 Mins) ---
+        const TOTAL_SECONDS = 900;
+        let timeRemaining = TOTAL_SECONDS;
+        let timerInterval;
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                const m = Math.floor(timeRemaining / 60);
+                const s = timeRemaining % 60;
+                const display = document.getElementById('timeDisplay');
+                const box = document.getElementById('timerBox');
+                
+                display.textContent = `${m}:${s.toString().padStart(2, '0')}`;
+
+                if(timeRemaining <= 60 && timeRemaining > 0) {
+                    box.classList.add('timer-warning');
+                }
+
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    display.textContent = "0:00";
+                    submitExam(); // Auto-submit
+                }
+            }, 1000);
+        }
+
+        window.onload = startTimer;
+
+        // --- 3. Grading & Word Document Generation ---
+        function submitExam() {
+            clearInterval(timerInterval);
+            
+            // Gather Student Info
+            const student = {
+                name: document.getElementById('studentName').value || 'Unknown Student',
+                classInfo: document.getElementById('studentClass').value || '-',
+                no: document.getElementById('studentNo').value || '-',
+                date: document.getElementById('studentDate').value || new Date().toLocaleDateString()
+            };
+
+            // Grading Keys
+            const answersA = ['pollution', 'protect', 'protective', 'recycling', 'sustain', 'conservation', 'conserved']; // Accepting conserved or conservative. Will grade via JS logic.
+            const answersB = ['however', 'therefore', 'whereas', 'therefore', 'however', 'whereas', 'therefore', 'however', 'whereas', 'therefore'];
+            const answersD = ['B', 'A', 'F', 'C', 'E', 'D']; // 1-5 + Extra
+
+            let scoreA = 0; let scoreB = 0; let scoreC = 0; let scoreD = 0;
+
+            // Grade A
+            const getVal = id => document.getElementById(id).value.trim().toLowerCase();
+            if(getVal('a1') === 'pollution') scoreA++;
+            if(getVal('a2') === 'protect') scoreA++;
+            if(getVal('a3') === 'protective') scoreA++;
+            if(getVal('a4') === 'recycling' || getVal('a4') === 'recycled') scoreA++;
+            if(getVal('a5') === 'sustain') scoreA++;
+            if(getVal('a6') === 'conservation') scoreA++;
+            if(getVal('a7') === 'conserved' || getVal('a7') === 'conservative') scoreA++;
+            // Note: Part A visually has 7 inputs to grade, but header says 10 marks. I'll prorate to 10.
+            let scaledScoreA = Math.round((scoreA / 7) * 10);
+
+            // Grade B
+            for(let i=1; i<=10; i++) {
+                if(getVal('b'+i).replace(/,/g, '') === answersB[i-1]) scoreB++;
+            }
+
+            // Grade C (Keyword matching logic)
+            const cVals = [getVal('c1'), getVal('c2'), getVal('c3'), getVal('c4'), getVal('c5')];
+            if(cVals[0].includes('student')) scoreC++;
+            if(cVals[1].includes('garden') || cVals[1].includes('school')) scoreC++;
+            if(cVals[2].includes('anna') || cVals[2].includes('tom') || cVals[2].includes('student')) scoreC++;
+            if(cVals[3].includes('bottle')) scoreC++;
+            if(cVals[4].includes('pollution') || cVals[4].includes('harm')) scoreC++;
+
+            // Grade D
+            const getUpper = id => document.getElementById(id).value.toUpperCase();
+            if(getUpper('d1') === 'B') scoreD += 2;
+            if(getUpper('d2') === 'A') scoreD += 2;
+            if(getUpper('d3') === 'F') scoreD += 2;
+            if(getUpper('d4') === 'C') scoreD += 2;
+            if(getUpper('d5') === 'E') scoreD += 2;
+            const extraChoice = getUpper('dExtra');
+
+            // Total Auto-Score (out of 35)
+            const autoTotal = scaledScoreA + scoreB + scoreC + scoreD;
+
+            // Generate Word Doc HTML String
+            const wordDocHTML = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head>
+                    <meta charset='utf-8'>
+                    <title>Exam Report</title>
+                    <style>
+                        body { font-family: 'Times New Roman', serif; font-size: 12pt; line-height: 1.5; }
+                        h1 { font-size: 18pt; color: #002266; text-align: center; border-bottom: 2px solid #002266; padding-bottom: 10px; }
+                        h2 { font-size: 14pt; color: #0044cc; margin-top: 20px; }
+                        table { border-collapse: collapse; width: 100%; margin-top: 10px; margin-bottom: 20px; }
+                        th, td { border: 1px solid #000; padding: 8px; text-align: left; }
+                        th { background-color: #f2f2f2; }
+                        .score-box { border: 2px solid #002266; padding: 10px; text-align: center; font-size: 14pt; font-weight: bold; background: #e6f0ff; width: 300px; margin: 0 auto; }
+                        .essay { border: 1px solid #ccc; padding: 15px; background: #fdfdfd; min-height: 150px; font-style: italic; }
+                    </style>
+                </head>
+                <body>
+                    <h1>English Assessment Report: Environment & School Projects</h1>
+                    
+                    <table>
+                        <tr>
+                            <th>Student Name</th><td>${student.name}</td>
+                            <th>Class</th><td>${student.classInfo}</td>
+                        </tr>
+                        <tr>
+                            <th>Student No.</th><td>${student.no}</td>
+                            <th>Date</th><td>${student.date}</td>
+                        </tr>
+                    </table>
+
+                    <div class="score-box">
+                        Automated Objective Score: ${autoTotal} / 35<br>
+                        <span style="font-size:10pt; font-weight:normal;">(Writing Part E graded manually by teacher)</span>
+                    </div>
+
+                    <h2>Detailed Breakdown (Objective Parts)</h2>
+                    <table>
+                        <tr><th>Section</th><th>Score</th><th>Max</th></tr>
+                        <tr><td>Part A: Word Formation</td><td>${scaledScoreA}</td><td>10</td></tr>
+                        <tr><td>Part B: Linkers</td><td>${scoreB}</td><td>10</td></tr>
+                        <tr><td>Part C: Reference Words</td><td>${scoreC}</td><td>5</td></tr>
+                        <tr><td>Part D: Gapped Text</td><td>${scoreD}</td><td>10</td></tr>
+                        <tr style="font-weight:bold;"><td>TOTAL OBJECTIVE</td><td>${autoTotal}</td><td>35</td></tr>
+                    </table>
+
+                    <h2>PART E: Writing Task Response</h2>
+                    <div class="essay">
+                        ${essayInput.value.replace(/\n/g, '<br>') || "<em>No response provided.</em>"}
+                    </div>
+                    <p style="font-size:10pt; color:gray;">
+                        <strong>System Analysis:</strong> 
+                        Word Count: ${document.getElementById('wordCountText').textContent} | 
+                        Target Vocab Used: ${document.getElementById('vocabCountText').textContent} | 
+                        Linkers Used: ${document.getElementById('linkerCountText').textContent}
+                    </p>
+
+                    <h2>Teacher Grading Rubric (Part E)</h2>
+                    <table>
+                        <tr><th>Criterion</th><th>Descriptor</th><th>Max</th><th>Score</th></tr>
+                        <tr><td>Task completion</td><td>All content points addressed; &ge;100 words</td><td>4</td><td></td></tr>
+                        <tr><td>Linkers</td><td>5+ linkers used accurately</td><td>4</td><td></td></tr>
+                        <tr><td>Vocabulary</td><td>3+ target words used accurately</td><td>3</td><td></td></tr>
+                        <tr><td>Cohesion</td><td>Pronouns and reference words clear</td><td>2</td><td></td></tr>
+                        <tr><td>Accuracy</td><td>Grammar and punctuation</td><td>2</td><td></td></tr>
+                        <tr style="font-weight:bold;"><td colspan="2">TEACHER TOTAL (Writing)</td><td>15</td><td></td></tr>
+                        <tr style="font-weight:bold; font-size:14pt; background:#e6f0ff;"><td colspan="2">FINAL EXAM TOTAL (Objective + Writing)</td><td>50</td><td></td></tr>
+                    </table>
+                </body>
+                </html>
+            `;
+
+            // Export logic (Blob to MS Word format)
+            const blob = new Blob(['\ufeff', wordDocHTML], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+            const downloadLink = document.createElement('a');
+            
+            const sanitizedName = student.name.replace(/[^a-z0-9]/gi, '_').toLowerCase() || 'student';
+            downloadLink.href = url;
+            downloadLink.download = `Exam_Report_${sanitizedName}.doc`;
+            
+            document.body.appendChild(downloadLink);
+            downloadLink.click();
+            document.body.removeChild(downloadLink);
+
+            // Show UI Modal
+            document.getElementById('submissionModal').style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
